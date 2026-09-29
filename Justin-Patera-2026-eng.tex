@@ -1,0 +1,67 @@
+% Single-column, ATS-safe resume. Same facts as Justin-Patera-2026.tex,
+% re-ordered to lead with engineering work. Build: pdflatex Justin-Patera-2026-eng.tex
+\documentclass[10pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\IfFileExists{lato.sty}{\usepackage[defaultsans]{lato}}{\usepackage{helvet}}
+\renewcommand{\familydefault}{\sfdefault}
+\usepackage[left=0.7in,right=0.7in,top=0.55in,bottom=0.55in]{geometry}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage[hidelinks]{hyperref}
+\usepackage{cmap} % clean text extraction for ATS
+\definecolor{accent}{HTML}{4B3B76}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlist[itemize]{leftmargin=1.2em,itemsep=1pt,topsep=0pt,parsep=0pt}
+
+\renewcommand{\section}[1]{\vspace{7pt}{\large\bfseries\color{accent}\MakeUppercase{#1}}\\[-6pt]{\color{accent}\rule{\linewidth}{0.6pt}}\\[1pt]}
+\newcommand{\job}[4]{\textbf{#1} --- #2 \hfill #4\\\textit{#3}\\[-2pt]}
+
+\begin{document}
+
+{\LARGE\bfseries Justin Patera}\\[2pt]
+{\large Systems \& Automation Engineer --- C, Common Lisp, Embedded, Linux}\\[3pt]
+Vero Beach, FL \quad|\quad 772-643-3621 \quad|\quad \href{mailto:serialhex@gmail.com}{serialhex@gmail.com} \quad|\quad \href{https://linkedin.com/in/justinpatera}{linkedin.com/in/justinpatera} \quad|\quad \href{https://github.com/serialhex}{github.com/serialhex}
+
+\section{Summary}
+Systems engineer with 20+ years across software, embedded hardware, and IT operations. Built production automation pipelines in Common Lisp processing 10,000+ parts per run, image-processing and timing code in C for a 3D structured-light scanner, and real-time C/assembly for industrial laser controllers. Currently run endpoint automation, monitoring, and incident response for 50+ commercial client organizations. Strongest where a messy manual process needs to become an automated, reliable system.
+
+\section{Experience}
+
+\job{Senior Technician}{ACT Computers}{Vero Beach, FL}{May 2022 -- Present}
+\begin{itemize}
+  \item Administer endpoint automation and systems support for 50+ commercial client organizations across mixed Windows/Linux environments; resolve hardware, OS, and network issues.
+  \item Manage automated patch deployment, proactive monitoring, and incident response for the full managed endpoint fleet via RMM tooling.
+  \item Perform data recovery from failing drives using ddrescue-based imaging workflows.
+  \item Authored standardized documentation for core support workflows, adopted company-wide for onboarding and consistent service delivery.
+\end{itemize}
+
+\job{Computer Programmer}{Level 3 Inspection}{Stuart, FL}{Feb 2016 -- Feb 2022}
+\begin{itemize}
+  \item Designed and maintained production automation pipelines in Common Lisp and shell, processing 10,000+ manufactured parts per run.
+  \item Built core timing and image-processing routines in C for the Haz Ion 3D structured-light scanner, reconstructing 3D models from 500+ images in under 5 seconds.
+  \item Designed a pipeline integrating multiple remote data sources into a single reporting system; automated multi-format output (CSV, Excel, Google Docs), eliminating manual data entry.
+  \item Worked directly with mechanical engineers to maintain data integrity and format compliance across inspection systems.
+\end{itemize}
+
+\job{Programmer \& Assembly Technician (Contract)}{Premier Citrus}{Vero Beach, FL}{Dec 2018 -- Feb 2019}
+\begin{itemize}
+  \item Wrote real-time C and assembly for embedded controllers on laser-based agricultural systems (fruit labeling, citrus treatment), meeting tight timing requirements under field conditions.
+  \item Assembled and wired the proprietary control hardware.
+\end{itemize}
+
+\section{Selected Independent Projects}
+\begin{itemize}
+  \item \textbf{Spiking neural network (C, LuaJIT):} Izhikevich-neuron, cortical-column SNN written from scratch in C with a LuaJIT harness, built for the BirdCLEF+ 2026 bioacoustic classification competition.
+  \item \textbf{JDPL (C):} Lisp dialect implemented in C, aimed at dependent types for safety-critical use.
+  \item \textbf{Local LLM stack \& agentforge (Python):} Operate a multi-model local inference stack (KoboldCPP, Vulkan) and a custom meta-agent framework with declarative (EDN) agent definitions.
+  \item \textbf{Numerai (Python):} NEAT-based evolutionary model with island-model genetic algorithms in a live quantitative tournament.
+\end{itemize}
+
+\section{Skills}
+\textbf{Languages:} C, C++, Common Lisp, Python, Ruby, JavaScript, Lua, Shell, \LaTeX\\
+\textbf{Systems:} Linux, Windows 10/11, embedded controllers, RMM platforms, Git, data recovery (ddrescue)\\
+\textbf{Practices:} Automation, automated testing, functional programming, formal methods, technical documentation
+
+\end{document}
